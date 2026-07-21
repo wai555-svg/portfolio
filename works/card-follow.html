@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>名刺を撮るだけで、その後のフォローが自動で進む ｜ 佐藤大起</title>
+<meta name="description" content="名刺画像の取り込みからフォロー連絡の自動送信までを担うツールの事例。送信タイミングの設計を、運用担当者がスプレッドシート上で変更できる形にしました。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>佐藤大起</a>
+    <nav>
+      <a href="../index.html#works">実績</a>
+      <a href="../index.html#approach">進め方</a>
+      <a href="../index.html#profile">経歴</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#works">← 実績一覧へ戻る</a>
+    <div class="intro">
+      <p class="eyebrow">Case 03 ／ Google Apps Script</p>
+      <h1>名刺を撮るだけで、<br>その後のフォローが自動で進む</h1>
+      <p class="lead">
+        交流会やイベントで受け取った名刺を取り込むと、記載内容が読み取られて顧客リストに並び、
+        あらかじめ決めたタイミングでフォローのメールやSMSが自動で送られます。
+        タイミングの設計は、担当者がスプレッドシート上で変更できます。
+      </p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Background</p><h2>抱えていた課題</h2></div>
+      <div>
+        <p>
+          交流会に出れば名刺は集まりますが、その後が続きません。
+          お礼のメールは当日中に送りたい、二週間後にもう一度連絡したい、一年後にも接点を持ちたい。
+          頭では分かっていても、名刺の枚数が増えるほど手が回らなくなります。
+        </p>
+        <p>
+          名刺の入力作業そのものも負担でした。
+          そして厄介なのは、名刺の入手経路が一つではないことです。
+          その場でスマホで撮る、あとでまとめてスキャンする、事務所に郵送で届く。
+          どれか一つの経路だけを自動化しても、残りが手作業のまま残ります。
+        </p>
+        <div class="pull">
+          やることは決まっている。決まっているのに、続かない。この形の業務は自動化の効果がはっきり出ます。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">How it works</p><h2>作った仕組み</h2></div>
+      <div>
+        <ol class="steps">
+          <li>
+            <b>入り口を複数用意する</b>
+            <span>メールに画像を添付して送る、共有フォルダにまとめて置く、直接入力する。この3つの経路を用意しました。現場のやり方に合わせて選べる状態にしないと、結局は使われない経路が出てくるためです。</span>
+          </li>
+          <li>
+            <b>画像から文字を読み取る</b>
+            <span>取り込んだ名刺画像を文字に起こします。フォルダ経由の場合は、処理が終わったファイルを完了フォルダへ、失敗したものはエラーフォルダへ自動で振り分けます。何が処理できて何ができなかったかが、フォルダを見れば分かる状態にしています。</span>
+          </li>
+          <li>
+            <b>読み取った文字を項目に整理する</b>
+            <span>会社名、部署、役職、氏名、連絡先、住所といった項目にAIが振り分けます。名刺のレイアウトは千差万別なので、位置で判断する方法では対応しきれません。ここはAIが向いている作業です。</span>
+          </li>
+          <li>
+            <b>会社の情報を補って書き込む</b>
+            <span>名刺に載っていない社員数、創業年月日、事業内容、業種といった情報を調べて補完し、顧客リストに1行として追加します。次に連絡するときの材料になります。</span>
+          </li>
+          <li>
+            <b>決めたタイミングで自動的に連絡する</b>
+            <span>名刺交換日を起点に、15分後、10時間後、1週間後、1年後といったタイミングでフォロー連絡を送ります。相手や内容に応じて、メールとSMSを使い分けられます。</span>
+          </li>
+          <li>
+            <b>創業月にはお祝いを送る</b>
+            <span>名刺から補完した創業年月日をもとに、毎年その月にお祝いのメールを送ります。年が変わったら送信済みの記録を戻す処理を入れて、毎年きちんと送られるようにしています。</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Decision</p><h2>いちばん考えた所</h2></div>
+      <div>
+        <p>
+          フォローのタイミングを、<strong>担当者が自分で変えられる形にした</strong>ことです。
+        </p>
+        <p>
+          最初に決めたタイミングが、そのままずっと最適ということはまずありません。
+          「1週間後だと遅い、3日後にしたい」「この商材はSMSの方が反応がいい」といった調整が、運用が始まってから必ず出てきます。
+          そのたびに私に連絡してもらう形にすると、結局は誰かの手が空くまで運用が止まります。
+        </p>
+        <p>
+          そこで、テンプレート管理用のシートに「メールかSMSか」「何日後か」を1行足すと、
+          顧客リスト側にその送信タイミング用の列が自動で追加され、そこで送信済みの管理が回る形にしました。
+          担当者はシートを1行編集するだけで、フォローの設計を変えられます。
+        </p>
+
+        <div class="pull split">
+          <div class="ai">
+            <b>AI に任せた</b>
+            レイアウトがばらばらの名刺から項目を取り出す。会社の情報を調べて補う。
+          </div>
+          <div class="ru">
+            <b>ルールで固めた</b>
+            いつ送るか。誰に送らないか。同じ人に二度送らないこと。一日の送信量の管理。
+          </div>
+        </div>
+
+        <p>
+          送信まわりを固めているのは、<strong>ここで事故ると取り返しがつかない</strong>からです。
+          配信停止の方に送ってしまう、同じ人に二度届く、一日の送信上限を超えて途中から届かなくなる。
+          どれも起きてから気づくのでは遅い。
+        </p>
+        <p>
+          そのため、配信を止めるべき相手の確認はすべての送信経路に入れ、
+          送信済みの記録は二か所で持たせています。
+          一日の送信量が上限に近づいたときは、リスト上で色をつけて担当者に知らせます。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Stack</p><h2>構成</h2></div>
+      <div>
+        <table class="spec">
+          <tr><th>実装</th><td>Google Apps Script（機能ごとにファイルを分割）</td></tr>
+          <tr><th>画面</th><td>Google スプレッドシート（顧客リスト、テンプレート管理、各種設定）</td></tr>
+          <tr><th>取り込み</th><td>Gmail／Google ドライブ／手動入力</td></tr>
+          <tr><th>読み取り・補完</th><td>OCR、大規模言語モデル</td></tr>
+          <tr><th>送信</th><td>Gmail／SMS配信サービス</td></tr>
+          <tr><th>実行</th><td>時間指定の自動実行（定期チェック）</td></tr>
+          <tr><th>担当範囲</th><td>ヒアリング、設計、実装、テスト、引き渡し</td></tr>
+        </table>
+
+        <p style="margin-top:30px">
+          自動実行には、1回あたりの処理時間に上限があります。
+          そのため一度に処理する件数を区切り、時間が近づいたら途中で切り上げて次回に回す作りにしました。
+          止まらずに動き続けることを優先しています。
+        </p>
+        <p>
+          外部サービスとの通信は、失敗したときに数回やり直します。
+          それでも駄目な場合は、何が起きたかをログに残したうえで次の処理へ進みます。
+          一件の失敗で全体が止まらないようにするためです。
+        </p>
+
+        <div class="notice" style="margin-top:32px">
+          <p>クライアント名、実際のデータ、設定内容やコードの詳細は、守秘義務のため掲載していません。お見せできる範囲については、面談の際にご相談させてください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><a href="../index.html">← 佐藤大起 ポートフォリオ</a></span>
+    <span>掲載内容はすべて守秘義務に配慮し、概要ベースで記載しています。</span>
+  </div>
+</footer>
+
+</body>
+</html>

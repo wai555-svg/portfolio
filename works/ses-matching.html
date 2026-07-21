@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>案件メールを読んで、人材を突き合わせるまでを自動化する ｜ 佐藤大起</title>
+<meta name="description" content="SES業界向けに構築した案件マッチング自動化の事例。届いた案件メールをAIが解析し、人材データベースと突き合わせて提案メールの下書きまで作る仕組み。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>佐藤大起</a>
+    <nav>
+      <a href="../index.html#works">実績</a>
+      <a href="../index.html#approach">進め方</a>
+      <a href="../index.html#profile">経歴</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#works">← 実績一覧へ戻る</a>
+    <div class="intro">
+      <p class="eyebrow">Case 02 ／ n8n</p>
+      <h1>案件メールを読んで、<br>人材を突き合わせるまでを自動化する</h1>
+      <p class="lead">
+        SES事業を手がける企業向けに作った仕組みです。
+        取引先から届く案件紹介メールをAIが読み取り、自社の人材データベースと突き合わせて、
+        提案メールの下書きまで用意します。
+      </p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Background</p><h2>抱えていた課題</h2></div>
+      <div>
+        <p>
+          SESの営業担当のもとには、取引先から案件紹介のメールが毎日届きます。
+          スキル、単価、稼働開始時期、勤務地といった条件がメール本文にばらばらの書式で書かれていて、
+          それを読んで自社の人材リストと突き合わせ、該当者がいれば提案メールを返す。この繰り返しです。
+        </p>
+        <p>
+          一件あたりの作業は難しくありませんが、量が多い。
+          しかも早い者勝ちの世界なので、返信が遅れるとその時点で機会を失います。
+          読んで、探して、書く。この3つを速くする必要がありました。
+        </p>
+        <div class="pull">
+          判断が難しいのではなく、量が多くて追いつかない。こういう業務は自動化が効きます。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">How it works</p><h2>作った仕組み</h2></div>
+      <div>
+        <ol class="steps">
+          <li>
+            <b>メールボックスを常時見張る</b>
+            <span>受信箱を監視して、新しいメールが届いたら処理を始めます。担当者が何か操作する必要はありません。</span>
+          </li>
+          <li>
+            <b>そもそも案件メールかどうかを先に判定する</b>
+            <span>実際の受信箱には、案件紹介以外のメールが大量に混ざります。まずAIにメールの種類を判定させ、案件紹介でなければそこで処理を止めます。この入口のフィルタが無いと、実運用では動きません。</span>
+          </li>
+          <li>
+            <b>書式がばらばらの本文から条件を取り出す</b>
+            <span>スキル、単価、稼働時期、勤務地、リモート可否といった条件を、AIが決まった形式に整理します。送り手ごとにメールの書き方が違うため、この部分はルールで書き切るのが難しく、AIが向いています。</span>
+          </li>
+          <li>
+            <b>人材データベースと突き合わせる</b>
+            <span>スプレッドシートで管理している人材リストを読み込み、案件条件と照らして候補を判定します。判定結果には「なぜ合っていると考えたか」の理由も一緒に出させています。</span>
+          </li>
+          <li>
+            <b>自信のない候補は出さない</b>
+            <span>マッチ度が高い・中の候補がいる場合だけ提案メールの下書きを作ります。該当者がいなければ、無理に誰かを当てはめず「今回は該当なし」の通知を送って終わります。</span>
+          </li>
+          <li>
+            <b>下書きまで作って、送信は人がやる</b>
+            <span>候補者の情報を差し込んだ提案メールをOutlookの下書きとして保存します。担当者は内容を確認して、必要なら直してから送信します。自動送信はしていません。</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Decision</p><h2>いちばん考えた所</h2></div>
+      <div>
+        <p>
+          最後を<strong>下書き止まりにした</strong>ことです。技術的には自動送信までできますが、そうしていません。
+        </p>
+        <p>
+          提案メールは、取引先に対して「この人はどうですか」と人を紹介する文書です。
+          内容が少しずれていた場合、失うのは自分の信用ではなく、会社と取引先の関係になります。
+          時間の節約幅としては送信まで自動化した方が大きいのですが、そこは取りに行きませんでした。
+        </p>
+        <p>
+          もうひとつは、<strong>AIの返答をそのまま信じない作りにした</strong>ことです。
+          AIは指示した形式で返してくれないことが普通にあります。
+          余計な記号が混ざる、項目が抜ける、宛先が空になる。
+          そのたびに処理が止まると、結局は人が様子を見ていないと使えない仕組みになります。
+        </p>
+        <p>
+          そこで、返ってきた内容を必ず検査してから次に進める作りにしました。
+          解釈できなければ何が起きたかを原文つきで知らせ、宛先が取れていなければ下書きを作らずに止まる。
+          失敗したときに黙って変なメールを作らないことを優先しています。
+        </p>
+
+        <div class="pull split">
+          <div class="ai">
+            <b>AI に任せた</b>
+            書式がばらばらの文章から条件を取り出す。候補との相性を判定して理由をつける。
+          </div>
+          <div class="ru">
+            <b>人とルールに残した</b>
+            送信の可否。候補を出すかどうかの足切り。想定外の返答が来たときの停止判断。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Stack</p><h2>構成</h2></div>
+      <div>
+        <table class="spec">
+          <tr><th>自動化基盤</th><td>n8n</td></tr>
+          <tr><th>受信</th><td>IMAP（メールボックスの監視）</td></tr>
+          <tr><th>解析・判定</th><td>大規模言語モデル（メール種別の判定、条件抽出、候補のマッチング判定）</td></tr>
+          <tr><th>データ</th><td>Google スプレッドシート（人材データベース）</td></tr>
+          <tr><th>出力</th><td>Microsoft Outlook（下書き保存）／通知メール</td></tr>
+          <tr><th>担当範囲</th><td>ヒアリング、設計、実装、テスト、引き渡し</td></tr>
+        </table>
+
+        <p style="margin-top:30px">
+          処理の分岐は、案件メールかどうかの判定と、候補が見つかったかどうかの判定の2箇所です。
+          どちらも「先に進まない条件」を決めるための分岐で、
+          通らなかった場合に何が起きるかまで含めて設計しています。
+        </p>
+        <p>
+          各処理には日本語で役割名を付けています。
+          引き継いだ人が上から順に読んで、何をしているか追える状態にしておくためです。
+        </p>
+
+        <div class="notice" style="margin-top:32px">
+          <p>クライアント名、実際のデータ、判定条件やプロンプトの具体的な内容は、守秘義務のため掲載していません。お見せできる範囲については、面談の際にご相談させてください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><a href="../index.html">← 佐藤大起 ポートフォリオ</a></span>
+    <span>掲載内容はすべて守秘義務に配慮し、概要ベースで記載しています。</span>
+  </div>
+</footer>
+
+</body>
+</html>

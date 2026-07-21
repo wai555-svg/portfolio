@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>佐藤大起 ｜ AI実装の伴走パートナー</title>
+<meta name="description" content="Dify・n8n・GAS・Claude APIを使い、中小企業の業務課題をヒアリングから構築・定着まで一気通貫で支援するAI実装コンサルタントの実績集。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span>佐藤大起</a>
+    <nav>
+      <a href="#works">実績</a>
+      <a href="#approach">進め方</a>
+      <a href="#profile">経歴</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">AI Implementation Partner</p>
+      <h1>AIに任せる所と、<br>ルールで固める所を分ける。</h1>
+      <p class="lead">
+        Dify・n8n・GAS・Claude APIを組み合わせて、現場で実際に動く仕組みを作っています。
+        全部AIに投げれば早い場面でも、判断の責任が伴う所はあえてルールで固める。
+        その線引きが、導入後に使い続けてもらえるかどうかを決めると考えています。
+      </p>
+    </div>
+
+    <div class="legend">
+      <span><i class="swatch sw-io"></i>入力・出力</span>
+      <span><i class="swatch sw-ai"></i>AIに任せた処理</span>
+      <span><i class="swatch sw-rule"></i>ルールで固めた処理</span>
+    </div>
+
+    <div class="flow" id="flow">
+      <svg viewBox="0 0 940 236" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="会計フロー診断アプリの処理の流れ。聞き取り、AIによる構造化、ルールベースの判定、AIによる図と文章の生成、記録と共有の5工程。">
+        <defs>
+          <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill="#C6CCD4"/>
+          </marker>
+        </defs>
+
+        <g stroke="#DCE0E6" stroke-width="1.2" marker-end="url(#arw)" fill="none">
+          <path d="M162 92 H198"/>
+          <path d="M334 92 H370"/>
+          <path d="M506 92 H542"/>
+          <path d="M678 92 H714"/>
+        </g>
+        <g stroke="#DCE0E6" stroke-width="1.2" stroke-dasharray="3 5" marker-end="url(#arw)" fill="none">
+          <path d="M436 136 V182 H92 V118"/>
+        </g>
+        <text x="252" y="200" font-family="Inter, sans-serif" font-size="11.5" fill="#8C95A1">
+          修正の申し出があれば、その質問だけ聞き直す
+        </text>
+
+        <g font-family="Inter, 'Noto Sans JP', sans-serif">
+          <g class="node-box">
+            <rect x="20" y="54" width="142" height="76" rx="10" fill="#fff" stroke="#DCE0E6" stroke-width="1.2"/>
+            <text x="36" y="76" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8C95A1" letter-spacing="1">INPUT</text>
+            <text x="36" y="98" font-size="13.5" font-weight="600" fill="#101418">対話で聞き取り</text>
+            <text x="36" y="116" font-size="11.5" fill="#8C95A1">6項目を1問ずつ</text>
+          </g>
+          <g class="node-box">
+            <rect x="198" y="54" width="136" height="76" rx="10" fill="#EFF4FF" stroke="#BFD3FB" stroke-width="1.2"/>
+            <text x="214" y="76" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#2563EB" letter-spacing="1">AI</text>
+            <text x="214" y="98" font-size="13.5" font-weight="600" fill="#101418">回答を構造化</text>
+            <text x="214" y="116" font-size="11.5" fill="#5A6572">自由記述を項目化</text>
+          </g>
+          <g class="node-box">
+            <rect x="370" y="54" width="136" height="76" rx="10" fill="#FDF1ED" stroke="#F3C3B3" stroke-width="1.2"/>
+            <text x="386" y="76" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E0603A" letter-spacing="1">RULE</text>
+            <text x="386" y="98" font-size="13.5" font-weight="600" fill="#101418">リスク判定</text>
+            <text x="386" y="116" font-size="11.5" fill="#5A6572">先生の基準を条件式に</text>
+          </g>
+          <g class="node-box">
+            <rect x="542" y="54" width="136" height="76" rx="10" fill="#EFF4FF" stroke="#BFD3FB" stroke-width="1.2"/>
+            <text x="558" y="76" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#2563EB" letter-spacing="1">AI</text>
+            <text x="558" y="98" font-size="13.5" font-weight="600" fill="#101418">図と文章を生成</text>
+            <text x="558" y="116" font-size="11.5" fill="#5A6572">フロー図と助言文</text>
+          </g>
+          <g class="node-box">
+            <rect x="714" y="54" width="146" height="76" rx="10" fill="#fff" stroke="#DCE0E6" stroke-width="1.2"/>
+            <text x="730" y="76" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#8C95A1" letter-spacing="1">OUTPUT</text>
+            <text x="730" y="98" font-size="13.5" font-weight="600" fill="#101418">記録と共有</text>
+            <text x="730" y="116" font-size="11.5" fill="#8C95A1">保存し関係者へ通知</text>
+          </g>
+        </g>
+      </svg>
+
+      <p class="flow-note">
+        会計フロー診断アプリの処理の流れ。青がAI、オレンジがルールベースです。<br>
+        聞き取った内容を整理する・文章を書く、はAIが速い。これはリスクだと判断する、は根拠を説明できないと困る。そこで分けています。
+      </p>
+    </div>
+  </div>
+</div>
+
+<section id="works">
+  <div class="wrap">
+    <div class="cols">
+      <div class="side">
+        <p class="eyebrow">Works</p>
+        <h2>作ったもの</h2>
+      </div>
+      <div>
+        <p class="lead" style="margin-bottom:32px">
+          守秘義務があるため、クライアント名と実データ・判定ロジックの中身は伏せ、
+          仕組みの考え方を中心に紹介しています。
+        </p>
+
+        <div class="cards">
+          <a class="card" href="works/accounting-flow.html">
+            <div class="no">CASE 01</div>
+            <h3>経験の浅い人を、その場だけベテランにするアプリ</h3>
+            <p>会計士の先生が主宰する塾向け。塾生が顧問先に業務の流れを聞き取ると、先生の判断基準に沿った診断結果とフロー図がその場で出ます。</p>
+            <div class="tags"><b>Dify</b><b>n8n</b><b>Claude API</b><b>Google Workspace</b></div>
+            <div class="go">詳しく見る →</div>
+          </a>
+
+          <a class="card" href="works/ses-matching.html">
+            <div class="no">CASE 02</div>
+            <h3>案件メールを読んで、人材を突き合わせるまでを自動化する</h3>
+            <p>SES事業を手がける企業向け。届いた案件紹介メールをAIが解析し、人材データベースと照合して、提案メールの下書きまで用意します。</p>
+            <div class="tags"><b>n8n</b><b>IMAP</b><b>Outlook</b><b>Google Sheets</b></div>
+            <div class="go">詳しく見る →</div>
+          </a>
+
+          <a class="card" href="works/card-follow.html">
+            <div class="no">CASE 03</div>
+            <h3>名刺を撮るだけで、その後のフォローが自動で進む</h3>
+            <p>名刺画像を取り込むと内容が読み取られて顧客リストに並び、決めたタイミングでメールやSMSが自動で送られます。タイミングの設計は担当者が変更できます。</p>
+            <div class="tags"><b>GAS</b><b>OCR</b><b>Gmail</b><b>SMS</b><b>Google Sheets</b></div>
+            <div class="go">詳しく見る →</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <div class="cols">
+      <div class="side">
+        <p class="eyebrow">Approach</p>
+        <h2>進め方</h2>
+      </div>
+      <div>
+        <ol class="steps">
+          <li>
+            <b>まず業務を聞かせてもらう</b>
+            <span>「AIで何かできませんか」の段階から入ることがほとんどです。実際に手を動かしている方に、今どうやっているかを一通り聞かせてもらう所から始めます。</span>
+          </li>
+          <li>
+            <b>自動化しない所を先に決める</b>
+            <span>全部を自動化しようとすると、たいてい現場で使われなくなります。人が判断すべき所、ルールで固める所、AIに任せていい所を分けてから設計します。</span>
+          </li>
+          <li>
+            <b>小さく作って触ってもらう</b>
+            <span>ノーコード・ローコードが中心なので、方向性を確認する段階のものを早めに出せます。触ってもらってから直す方が、結果的に早く着地します。</span>
+          </li>
+          <li>
+            <b>引き継げる状態にして渡す</b>
+            <span>処理の名前を日本語で付け、各工程に説明を添えます。作った本人しか触れない仕組みは、しばらくすると使われなくなるためです。</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="cols">
+      <div class="side">
+        <p class="eyebrow">Profile</p>
+        <h2>経歴</h2>
+      </div>
+      <div>
+        <p class="lead">
+          佐藤大起（さとう だいき）。福島県郡山市を拠点に、フルリモートで活動しています。
+          フリーランス歴6年、そのうち直近1〜2年はAI導入・業務自動化を専業にしています。
+        </p>
+        <p>
+          ゼロからコードを書くエンジニアではありません。クライアントの「やりたいこと」を聞き取り、
+          既存のツールを組み合わせて形にし、現場に定着するまで付き合うタイプです。
+          前職でコールセンターの受電を長くやっていたこともあり、聞き取りと説明は得意な方だと思います。
+        </p>
+
+        <table class="spec" style="margin:32px 0">
+          <tr><th>拠点</th><td>福島県郡山市／フルリモート</td></tr>
+          <tr><th>契約形態</th><td>業務委託</td></tr>
+          <tr><th>主な支援先</th><td>中小企業・成長ベンチャー・非IT企業のDX部門</td></tr>
+          <tr><th>研修実績</th><td>法人向けAI研修講師（2026年7月〜）</td></tr>
+        </table>
+
+        <div class="skillgrid">
+          <div>
+            <h4>実装</h4>
+            <ul><li>Dify</li><li>n8n</li><li>Google Apps Script</li><li>Claude API</li></ul>
+          </div>
+          <div>
+            <h4>周辺</h4>
+            <ul><li>Google Workspace連携</li><li>Microsoft 365連携</li><li>Next.js / Supabase</li></ul>
+          </div>
+          <div>
+            <h4>業務</h4>
+            <ul><li>要件のヒアリング</li><li>業務フローの整理</li><li>導入研修・定着支援</li></ul>
+          </div>
+        </div>
+
+        <div class="notice" style="margin-top:32px">
+          <p>機械学習モデルの開発、データ基盤構築、MLOpsの経験はありません。ゼロからのスクラッチ開発が前提の案件は、正直にお断りしています。ノーコード・ローコードと生成AIを組み合わせて業務を回す領域が、実際に力になれる範囲です。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>佐藤大起 ／ AI実装の伴走パートナー</span>
+    <span>掲載内容はすべて守秘義務に配慮し、概要ベースで記載しています。</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var el=document.getElementById('flow');
+  if(!el)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){el.classList.add('on');return;}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){el.classList.add('on');io.disconnect();}});
+  },{threshold:.2});
+  io.observe(el);
+})();
+</script>
+</body>
+</html>

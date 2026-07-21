@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>経験の浅い人を、その場だけベテランにするアプリ ｜ 佐藤大起</title>
+<meta name="description" content="会計士の先生が主宰する塾向けに構築した会計フロー診断アプリの事例。AIに任せる処理とルールで固める処理を切り分けて設計しました。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>佐藤大起</a>
+    <nav>
+      <a href="../index.html#works">実績</a>
+      <a href="../index.html#approach">進め方</a>
+      <a href="../index.html#profile">経歴</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#works">← 実績一覧へ戻る</a>
+    <div class="intro">
+      <p class="eyebrow">Case 01 ／ Dify × n8n</p>
+      <h1>経験の浅い人を、<br>その場だけベテランにするアプリ</h1>
+      <p class="lead">
+        会計士の先生が主宰する、コンサルタントを育てる塾向けに作った仕組みです。
+        塾生が顧問先で業務の流れを聞き取ると、先生の判断基準に沿った診断結果と業務フロー図がその場で出てきます。
+      </p>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Background</p><h2>抱えていた課題</h2></div>
+      <div>
+        <p>
+          塾生の多くは、実務経験がまだ浅い状態で顧問先を訪問します。
+          「今どうやって経理を回していますか」と聞くところまではできても、
+          聞いた内容のどこに問題があるのかを、その場で判断するのが難しい。
+        </p>
+        <p>
+          結果として、持ち帰って先生に相談する、回答を待つ、改めて顧問先に伝える、という往復が発生していました。
+          先生の側も、塾生が今どんな案件に当たっているのかを把握しづらい状態でした。
+        </p>
+        <div class="pull">
+          聞き取りの精度を上げるより、聞き取った直後に答えが出る状態を作る方が早い。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">How it works</p><h2>作った仕組み</h2></div>
+      <div>
+        <ol class="steps">
+          <li>
+            <b>1問ずつ聞いていく対話形式</b>
+            <span>会計ソフト、売上管理、経費精算、仕入管理、給与計算、入出金の6項目を順番に質問していきます。一度に全部入力させるフォームだと、現場では最後まで埋まらないためです。</span>
+          </li>
+          <li>
+            <b>話し言葉のまま答えられるようにする</b>
+            <span>「エクセルで管理してて、月末に手で会計ソフトに入れてます」といった回答を、AIが「使用ツール」「連携方法」「手入力の有無」といった項目に整理します。塾生が入力形式を気にせず会話に集中できる状態を優先しました。</span>
+          </li>
+          <li>
+            <b>途中で言い直せるようにする</b>
+            <span>最後の確認画面で「3番目を直したい」と伝えると、その質問だけ聞き直して確認画面に戻ります。実際の聞き取りでは後から情報が出てくるので、最初からやり直しになる作りは使われなくなります。</span>
+          </li>
+          <li>
+            <b>リスク判定はルールで固める</b>
+            <span>どこに問題があるかの判断は、先生が普段使っている基準を条件式として書き起こしました。AIには判断させていません。理由は下に書いています。</span>
+          </li>
+          <li>
+            <b>図と説明文をその場で出す</b>
+            <span>整理した情報から業務フロー図を画像として生成し、あわせて先生の語り口に合わせた説明文を作ります。顧問先にそのまま見せられる形にするのが狙いです。</span>
+          </li>
+          <li>
+            <b>先生にも自動で届く</b>
+            <span>診断が終わると、結果が記録用のシートに保存され、先生と塾生の双方にメールで届きます。先生は報告を待たなくても、塾生の動きと診断内容を把握できます。</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Decision</p><h2>いちばん考えた所</h2></div>
+      <div>
+        <p>
+          この仕組みで唯一ルールベースにしたのが、リスク判定の部分です。
+          聞き取った内容を丸ごとAIに渡して「問題点を指摘して」と頼めば、作るのは一日で終わります。
+          そうしなかった理由は2つあります。
+        </p>
+        <p>
+          ひとつは、顧問先に対して<strong>なぜそう判断したのかを塾生が説明できなくなる</strong>こと。
+          AIが出した指摘の根拠をその場で聞かれて答えられないと、かえって信用を落とします。
+        </p>
+        <p>
+          もうひとつは、<strong>先生の側で基準を直せなくなる</strong>こと。
+          条件式にしてあれば「この場合は指摘しなくていい」といった調整が後からできますが、
+          AIの判断に任せていると、プロンプトを書き換えて挙動を確かめる作業が毎回発生します。
+        </p>
+
+        <div class="pull split">
+          <div class="ai">
+            <b>AI に任せた</b>
+            聞き取った内容を整理する。図と文章を作る。速さと柔軟さが効く所。
+          </div>
+          <div class="ru">
+            <b>ルールで固めた</b>
+            これはリスクだと判断する。根拠を説明でき、後から人が調整できる必要がある所。
+          </div>
+        </div>
+
+        <p>
+          この線引きは、他の案件でも同じように考えています。
+          説明責任が発生する所と、後から人が調整したい所はルールで固める。それ以外はAIに任せる。
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cols">
+      <div class="side"><p class="eyebrow">Stack</p><h2>構成</h2></div>
+      <div>
+        <table class="spec">
+          <tr><th>対話・生成</th><td>Dify（対話フロー、条件分岐、ナレッジ参照、画像生成）</td></tr>
+          <tr><th>後処理・連携</th><td>n8n（Webhook受信、記録、画像の保管、メール送信）</td></tr>
+          <tr><th>言語モデル</th><td>Claude API ほか</td></tr>
+          <tr><th>保存・共有</th><td>Google スプレッドシート／Google ドライブ／Gmail</td></tr>
+          <tr><th>担当範囲</th><td>ヒアリング、設計、実装、テスト、引き渡し</td></tr>
+        </table>
+
+        <p style="margin-top:30px">
+          Dify側の処理は最終的に70を超えるノードになりました。
+          大半は「後から言い直したい」に対応するための分岐です。機能としては地味ですが、
+          この部分があるかどうかで現場での使われ方が変わります。
+        </p>
+        <p>
+          各ノードには番号と日本語の役割名を付け、説明の付箋を添えています。
+          自分以外の人が開いても構造を追える状態にしておくためです。
+        </p>
+
+        <div class="notice" style="margin-top:32px">
+          <p>クライアント名、実際のデータ、判定ロジックの具体的な内容は、守秘義務のため掲載していません。お見せできる範囲については、面談の際にご相談させてください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><a href="../index.html">← 佐藤大起 ポートフォリオ</a></span>
+    <span>掲載内容はすべて守秘義務に配慮し、概要ベースで記載しています。</span>
+  </div>
+</footer>
+
+</body>
+</html>
